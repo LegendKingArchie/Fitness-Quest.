@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111315">
+<title>Fitness Quest — Bodybuilding RPG</title>
+<style>
+:root{--bg:#101214;--panel:#191d20;--panel2:#22282b;--line:#343d40;--text:#f1f4f2;--muted:#aab4b1;--lime:#c5f36b;--gold:#f2c66d;--red:#ff7777;--blue:#82c9f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2c3833 0,#101214 52%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:auto;padding:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #46514e;background:#2a3230;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650}button:hover{border-color:var(--lime)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--lime);color:#151a12;border-color:var(--lime)}.danger{border-color:#744747;color:#ffaaaa}.muted,small{color:var(--muted)}header{border:1px solid #435047;border-radius:20px;padding:22px;background:linear-gradient(125deg,#29352d,#171c1b 65%,#26251d);box-shadow:0 18px 50px #0005}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(30px,7vw,54px);line-height:1;margin:8px 0;color:#f5f7f1;letter-spacing:1px}h2{font-size:19px;margin:0 0 13px}h3{font-size:15px;margin:0 0 7px}.topline,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:center}.level{font-size:28px;font-weight:900;color:var(--lime)}.bar{height:11px;border-radius:20px;background:#39423d;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#86bd43,var(--lime));border-radius:20px;transition:width .25s}.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mini{background:#1015128c;border:1px solid #46534a;border-radius:12px;padding:10px}.mini b{display:block;font-size:20px;color:var(--lime)}nav{display:flex;gap:7px;overflow:auto;padding:14px 0;position:sticky;top:0;background:#101214ed;z-index:5}nav button{white-space:nowrap;font-size:13px;padding:9px 12px}nav button.active{background:var(--lime);color:#141a10;border-color:var(--lime)}section.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 8px 25px #0002}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat,.tile,.quest,.skill,.item{background:var(--panel2);border:1px solid #343e3b;border-radius:12px;padding:12px}.stat b{display:block;font-size:21px;color:var(--lime)}.quest{display:flex;align-items:center;gap:10px;margin:8px 0}.quest input{width:21px;height:21px;accent-color:var(--lime)}.quest label{flex:1}.xp{color:var(--gold);font-weight:750;white-space:nowrap}.pill{display:inline-block;border:1px solid #52604f;border-radius:99px;padding:3px 8px;color:var(--lime);font-size:11px;font-weight:750}.locked{opacity:.48}.tabs-note{font-size:13px;color:var(--muted)}input,select{background:#101513;color:var(--text);border:1px solid #46514e;border-radius:9px;padding:9px;max-width:100%}input[type=checkbox]{accent-color:var(--lime)}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{min-height:22px;color:var(--lime);font-size:13px}.skill{display:flex;flex-direction:column;gap:8px}.skill button,.item button{margin-top:auto}.skill .cost,.coin{color:var(--gold);font-weight:800}.item{display:flex;flex-direction:column;gap:6px}.item .emoji{font-size:28px}.equipped{border-color:var(--lime)}.exercise{padding:10px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.record{padding:9px 0;border-bottom:1px solid var(--line)}footer{padding:20px 4px 35px;color:var(--muted);font-size:12px}a{color:var(--lime)}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:10px}.hero-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(4,1fr)}.mini{padding:7px}.mini b{font-size:16px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px!important}nav{margin:0 -10px;padding:12px 10px}}
+</style>
+</head>
+<body><main>
+<header>
+ <div class="eyebrow">Your real-life training RPG · Season 2027</div>
+ <div class="hero-grid">
+  <div><h1>FITNESS QUEST</h1><div class="topline"><div><div class="level" id="level">LEVEL 1</div><strong id="rank">ROOKIE</strong></div><div style="text-align:right"><span class="coin" id="coins">🪙 0 coins</span><br><small id="xptext">0 / 100 XP</small></div></div><div class="bar" style="margin-top:9px"><div class="fill" id="progress" style="width:0%"></div></div><p class="muted" id="phase">Build strength. Earn your next level.</p></div>
+  <div class="hero-stats"><div class="mini"><small>Strength</small><b id="heroStrength">1</b></div><div class="mini"><small>Endurance</small><b id="heroEndurance">1</b></div><div class="mini"><small>Discipline</small><b id="heroDiscipline">1</b></div><div class="mini"><small>Skill points</small><b id="points">0</b></div></div>
+ </div>
+</header>
+<nav>
+ <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="quests">Quests</button><button data-tab="training">Training</button><button data-tab="character">Character</button><button data-tab="skills">Skill tree</button><button data-tab="inventory">Inventory</button><button data-tab="boss">Boss battles</button>
+</nav>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+<section class="panel" id="dashboard">
+ <div class="row"><h2>Today's mission</h2><span class="pill" id="todayLabel"></span></div>
+ <div class="grid three">
+  <div class="tile"><small>Workouts logged</small><h2 id="workoutsCount">0</h2></div>
+  <div class="tile"><small>Quests completed</small><h2 id="questsCount">0</h2></div>
+  <div class="tile"><small>Boss records</small><h2 id="bossCount">0</h2></div>
+ </div>
+ <div class="tile" style="margin-top:10px"><h3>Current campaign</h3><strong id="campaignName">Foundation</strong><p class="tabs-note" id="campaignText">Build a consistent training habit and learn good technique.</p></div>
+ <div class="actions"><button class="primary" onclick="showTab('quests')">Go to daily quests →</button><button onclick="showTab('training')">Open training plan</button></div>
+</section>
+
+<section class="panel" id="quests" hidden>
+ <div class="row"><h2>Daily quest board</h2><input type="date" id="date" aria-label="Quest date"></div>
+ <div class="field"><label for="mode">Choose today's training type</label><select id="mode"><option value="workout">Strength day</option><option value="rest">Recovery day</option></select></div>
+ <div id="questlist"></div>
+ <div class="row"><strong id="dayxp">0 XP earned today</strong><button id="finish" class="primary">Finish day</button></div>
+ <p class="tabs-note">XP saves automatically as you tick quests. A recovery day can earn rewards too. Reopen a finished day if you need to correct it.</p><button id="reopen" hidden>Reopen day</button>
+</section>
+
+<section class="panel" id="training" hidden>
+ <h2>Training codex</h2><p class="tabs-note">Beginner-friendly home training. Train on three non-consecutive days per week, for example Monday, Wednesday and Friday. Warm up for 3–5 minutes. Start with 2 controlled sets of 8–12 reps; rest 60–90 seconds. Leave 2–3 good reps in reserve.</p>
+ <div id="exercises"></div>
+ <h3 style="margin-top:16px">Recovery day mobility</h3><p>Gentle posture routine: 8 chin tucks, 10 wall slides, 8 bird dogs per side, 8 cat-cows and a 20-second doorway chest stretch per side. Keep movements comfortable.</p>
+ <div class="tile"><h3>Log a workout</h3><p class="tabs-note">Only log a session you actually completed. XP is awarded through the daily quest board.</p><button class="primary" onclick="showTab('quests')">Complete workout quest</button></div>
+</section>
+
+<section class="panel" id="character" hidden>
+ <h2>Character creator</h2><div class="grid">
+  <div class="tile"><div style="font-size:54px" id="avatar">🏋️</div><h3 id="displayName">Archie</h3><span class="pill" id="classLabel">The Athlete</span><p class="tabs-note">Your avatar is a game identity. Character stats are earned in-game, not a measurement of your actual body.</p></div>
+  <div><div class="field"><label for="charName">Character name</label><input id="charName" maxlength="20" placeholder="Enter name"></div><div class="field"><label for="charClass">Training class</label><select id="charClass"><option>The Athlete</option><option>The Powerbuilder</option><option>The Endurance</option><option>The Disciplined</option></select></div><div class="field"><label for="charAvatar">Avatar</label><select id="charAvatar"><option value="🏋️">🏋️ Strength athlete</option><option value="💪">💪 Bodybuilder</option><option value="🥷">🥷 Shadow athlete</option><option value="🦾">🦾 Iron athlete</option></select></div><button class="primary" id="saveCharacter">Save character</button></div>
+ </div>
+ <h3 style="margin-top:18px">Attributes</h3><div id="characterStats" class="grid"></div>
+</section>
+
+<section class="panel" id="skills" hidden>
+ <div class="row"><h2>Training skill tree</h2><span class="pill" id="skillPoints">0 skill points</span></div>
+ <p class="tabs-note">Earn one skill point each time you reach a new level. Unlock training perks with points. Perks are game rewards, not a reason to train through pain or skip recovery.</p>
+ <div id="skillList" class="grid"></div>
+</section>
+
+<section class="panel" id="inventory" hidden>
+ <div class="row"><h2>Locker room & reward shop</h2><span class="coin" id="shopCoins">🪙 0</span></div>
+ <p class="tabs-note">Earn coins by completing real-life quests. Buy cosmetic gear and equip it to customise your character.</p>
+ <h3>Equipped</h3><div id="equipped" class="grid"></div>
+ <h3 style="margin-top:18px">Shop</h3><div id="shop" class="grid three"></div>
+ <h3 style="margin-top:18px">Owned items</h3><div id="owned" class="grid three"></div>
+</section>
+
+<section class="panel" id="boss" hidden>
+ <h2>Monthly boss battles</h2><p class="tabs-note">The boss is your previous performance. Use controlled reps, stop before form breaks, and never test through pain. Compare like-for-like conditions.</p>
+ <form id="bossform"><div class="field"><label for="test">Challenge</label><select id="test"><option>Bodyweight squats</option><option>Incline press-ups</option><option>Resistance-band rows</option><option>Plank seconds</option><option>Walk minutes</option></select></div><div class="field"><label for="result">Reps or seconds/minutes</label><input id="result" type="number" min="1" max="1000" required></div><button class="primary">Record boss result</button></form>
+ <div id="history"></div>
+</section>
+
+<section class="panel">
+ <h2>Campaign roadmap</h2><div class="grid">
+  <div class="tile"><span class="pill">JAN–MAR</span><h3>Foundation</h3><small>Build consistency and learn technique.</small></div>
+  <div class="tile"><span class="pill">APR–JUN</span><h3>Definition</h3><small>Keep building strength; avoid crash diets.</small></div>
+  <div class="tile"><span class="pill">JUL–SEP</span><h3>Maintain</h3><small>Maintain habits and recover well.</small></div>
+  <div class="tile"><span class="pill">OCT–DEC</span><h3>Winter Arc</h3><small>Build size gradually with enough food.</small></div>
+ </div>
+</section>
+<footer>Progress is stored in this browser on this device. Replacing the website file at the same GitHub Pages address should keep this device's saved progress. Clearing browser data or using another device can make it unavailable. Export a backup regularly.
+<div class="actions"><button id="backup">Export save backup</button><label style="display:inline-flex;align-items:center;gap:7px">Import backup <input id="restore" type="file" accept="application/json" style="max-width:180px"></label></div>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const key='fitnessQuest-v1'; // Keep the original key so existing Fitness Quest progress migrates automatically.
+const quests=[
+ {id:'work',name:'Complete your strength workout',xp:50,stat:'Strength',mode:'workout'},
+ {id:'posture',name:'Complete gentle posture routine',xp:15,stat:'Posture'},
+ {id:'protein',name:'Include protein with 3 meals',xp:20,stat:'Discipline'},
+ {id:'sleep',name:'Aim for around 8 hours of sleep',xp:20,stat:'Discipline'},
+ {id:'walk',name:'Complete a comfortable daily walk',xp:25,stat:'Endurance'},
+ {id:'water',name:'Drink water regularly',xp:10,stat:'Discipline'},
+ {id:'recover',name:'Take a recovery day',xp:30,stat:'Discipline',mode:'rest'}
+];
+const statNames=['Strength','Endurance','Posture','Discipline'];
+const gear=[
+ {id:'tee',name:'Training tee',emoji:'👕',slot:'Top',price:40,desc:'A fresh gym-day look.'},
+ {id:'sleeves',name:'Compression sleeves',emoji:'🦾',slot:'Arms',price:60,desc:'Cosmetic arm gear.'},
+ {id:'trainers',name:'Training shoes',emoji:'👟',slot:'Shoes',price:80,desc:'Ready for the next session.'},
+ {id:'belt',name:'Lifting belt',emoji:'🏋️',slot:'Accessory',price:100,desc:'A classic gym accessory.'},
+ {id:'hoodie',name:'Champion hoodie',emoji:'🥇',slot:'Top',price:120,desc:'Unlocked style for your grind.'},
+ {id:'crown',name:'Legend crown',emoji:'👑',slot:'Head',price:250,desc:'A legendary cosmetic reward.'}
+];
+const skills=[
+ {id:'form',name:'Technique focus',desc:'A reminder perk: prioritise controlled reps and good form.',cost:1,unlock:1},
+ {id:'recovery',name:'Recovery mindset',desc:'Unlocks a recovery-day bonus title in your skill tree.',cost:1,unlock:2},
+ {id:'consistency',name:'Consistency',desc:'A reminder perk: build a repeatable weekly routine.',cost:2,unlock:5},
+ {id:'progression',name:'Progressive overload',desc:'Unlock the next training progression guide.',cost:2,unlock:8},
+ {id:'champion',name:'Champion mindset',desc:'A cosmetic title for your character.',cost:3,unlock:12}
+];
+let data={days:{},boss:[],profile:{name:'Archie',klass:'The Athlete',avatar:'🏋️'},coins:0,owned:[],equipped:{},skills:[]};
+let storageOK=true;
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&old.days&&Array.isArray(old.boss)){data={...data,...old};data.profile={...{name:'Archie',klass:'The Athlete',avatar:'🏋️'},...(old.profile||{})};data.owned=Array.isArray(old.owned)?old.owned:[];data.skills=Array.isArray(old.skills)?old.skills:[];data.equipped=old.equipped||{};data.coins=Number(old.coins)||0}}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){storageOK=false;$('notice').textContent='Could not save in this browser. Export a backup.'}}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function phase(){const m=new Date().getMonth();return m<3?'Foundation':m<6?'Definition':m<9?'Maintain':'Winter Arc'}
+function day(){return data.days[$('date').value||today()]||{mode:'workout',done:[],closed:false}}
+function writeDay(d){data.days[$('date').value||today()]=d;save();render()}
+function totals(){let total=0,counts=Object.fromEntries(statNames.map(s=>[s,0])),work=0,doneCount=0;for(const d of Object.values(data.days)){if(!d||!Array.isArray(d.done))continue;for(const q of quests){if(d.done.includes(q.id)&&(!q.mode||q.mode===d.mode)){total+=q.xp;counts[q.stat]=(counts[q.stat]||0)+q.xp;doneCount++;if(q.id==='work')work++}}}return{total,counts,work,doneCount}}
+function levelInfo(){const xp=totals().total;return{level:Math.min(100,Math.floor(xp/100)+1),xp,progress:xp>=9900?100:xp%100,points:Math.floor(xp/100)}}
+function rank(l){return l>=100?'LEGENDARY':l>=76?'CHAMPION':l>=51?'SPARTAN':l>=41?'TITAN':l>=31?'GLADIATOR':l>=21?'KNIGHT':l>=11?'WARRIOR':l>=6?'APPRENTICE':'ROOKIE'}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function showTab(id){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));for(const s of ['dashboard','quests','training','character','skills','inventory','boss'])$(s).hidden=s!==id;window.scrollTo({top:0,behavior:'smooth'})}
+window.showTab=showTab;
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('date').value=today();
+function renderHero(){const t=totals(),l=levelInfo();$('level').textContent='LEVEL '+l.level;$('rank').textContent=rank(l.level);$('progress').style.width=l.progress+'%';$('xptext').textContent=l.xp+' total XP · '+(l.level===100?'Max level':l.progress+' / 100 XP to next level');$('coins').textContent='🪙 '+data.coins+' coins';$('points').textContent=Math.max(0,l.points-data.skills.reduce((n,id)=>{const s=skills.find(x=>x.id===id);return n+(s?s.cost:0)},0));$('heroStrength').textContent=1+Math.floor(t.counts.Strength/50);$('heroEndurance').textContent=1+Math.floor(t.counts.Endurance/50);$('heroDiscipline').textContent=1+Math.floor(t.counts.Discipline/50);$('phase').textContent='Current season: '+phase()+' · Real-life consistency earns in-game progress.';$('workoutsCount').textContent=t.work;$('questsCount').textContent=t.doneCount;$('bossCount').textContent=data.boss.length;$('todayLabel').textContent=today();$('campaignName').textContent=phase();$('campaignText').textContent=phase()==='Winter Arc'?'Build muscle gradually, fuel training and recover well.':'Build consistency, strength and sound training habits.'}
+function renderQuests(){const d=day();$('mode').value=d.mode;$('mode').disabled=!!d.closed;$('questlist').replaceChildren();let earned=0;for(const q of quests.filter(q=>!q.mode||q.mode===d.mode)){const line=el('div','quest'),c=el('input');c.type='checkbox';c.checked=d.done.includes(q.id);c.disabled=!!d.closed;c.id='q-'+q.id;const label=el('label','',q.name);label.htmlFor=c.id;const xp=el('span','xp','+'+q.xp+' XP');if(c.checked)earned+=q.xp;c.addEventListener('change',()=>{const old=totals().total,n=day();n.done=c.checked?[...n.done,q.id]:n.done.filter(x=>x!==q.id);writeDay(n);const now=totals().total;$('notice').textContent=now>old&&Math.floor(now/100)>Math.floor(old/100)?'LEVEL UP! New rank: '+rank(levelInfo().level):'Quest progress saved.'});line.append(c,label,xp);$('questlist').append(line)}$('dayxp').textContent=earned+' XP earned today'+(d.closed?' · Day complete':'');$('finish').disabled=!!d.closed;$('reopen').hidden=!d.closed}
+function renderCharacter(){const p=data.profile;$('displayName').textContent=p.name;$('avatar').textContent=p.avatar;$('classLabel').textContent=p.klass;$('charName').value=p.name;$('charClass').value=p.klass;$('charAvatar').value=p.avatar;const t=totals();$('characterStats').replaceChildren();for(const s of statNames){const tile=el('div','stat');tile.append(el('small','',s),el('b','',String(1+Math.floor((t.counts[s]||0)/50))));$('characterStats').append(tile)}}
+function renderSkills(){const l=levelInfo(),spent=data.skills.reduce((n,id)=>{const s=skills.find(x=>x.id===id);return n+(s?s.cost:0)},0),available=Math.max(0,l.points-spent);$('skillPoints').textContent=available+' skill points';$('skillList').replaceChildren();for(const s of skills){const owned=data.skills.includes(s.id),unlocked=l.level>=s.unlock&&available>=s.cost;const card=el('div','skill'+(owned?' equipped':unlocked?'':' locked'));card.append(el('span','pill',owned?'UNLOCKED':'LEVEL '+s.unlock),el('h3','',s.name),el('p','tabs-note',s.desc),el('div','cost','Cost: '+s.cost+' skill point'+(s.cost>1?'s':'')));const b=el('button','',owned?'Unlocked':'Unlock perk');b.disabled=owned||!unlocked;b.addEventListener('click',()=>{data.skills.push(s.id);save();render();$('notice').textContent=s.name+' unlocked!'});card.append(b);$('skillList').append(card)}}
+function itemCard(item,owned,wearing){const c=el('div','item'+(wearing?' equipped':''));c.append(el('div','emoji',''+item.emoji),el('h3','',item.name),el('small','',item.desc));if(wearing)c.append(el('span','pill','EQUIPPED'));else if(owned){const b=el('button','','Equip');b.addEventListener('click',()=>{data.equipped[item.slot]=item.id;save();render();$('notice').textContent=item.name+' equipped.'});c.append(b)}else{c.append(el('div','cost','🪙 '+item.price+' coins'));const b=el('button','primary','Buy item');b.disabled=data.coins<item.price;b.addEventListener('click',()=>{if(data.coins<item.price)return;data.coins-=item.price;data.owned.push(item.id);save();render();$('notice').textContent='Purchased '+item.name+'!'});c.append(b)}return c}
+function renderInventory(){$('shopCoins').textContent='🪙 '+data.coins;$('equipped').replaceChildren();const eq=Object.values(data.equipped);if(!eq.length)$('equipped').append(el('p','tabs-note','No gear equipped yet. Visit the shop to customise your character.'));for(const id of eq){const item=gear.find(x=>x.id===id);if(item)$('equipped').append(itemCard(item,true,true))}$('shop').replaceChildren();for(const item of gear)if(!data.owned.includes(item.id))$('shop').append(itemCard(item,false,false));$('owned').replaceChildren();const owned=gear.filter(x=>data.owned.includes(x.id));if(!owned.length)$('owned').append(el('p','tabs-note','Your locker is empty. Earn coins by completing quests.'));for(const item of owned)$('owned').append(itemCard(item,true,eq.includes(item.id)))}
+function renderBoss(){ $('history').replaceChildren();for(const b of [...data.boss].reverse()){const line=el('div','record');line.textContent=b.date+' · '+b.test+' · '+b.result;$('history').append(line)}}
+function renderTraining(){const ex=[['LOWER BODY','Bodyweight squat or chair squat · 2 × 8–12'],['CHEST & TRICEPS','Wall or incline press-up · 2 × 8–12'],['BACK','Resistance-band row or prone W raise · 2 × 8–12'],['GLUTES','Glute bridge · 2 × 10–12'],['CORE','Dead bug or plank · 2 controlled sets'],['PROGRESSION','When every rep is controlled and comfortable, add a few reps or a slightly harder variation.']];$('exercises').replaceChildren();for(const [a,b] of ex){const d=el('div','exercise');d.append(el('span','pill',a),el('p','',b));$('exercises').append(d)}}
+function render(){renderHero();renderQuests();renderCharacter();renderSkills();renderInventory();renderBoss();renderTraining()}
+$('mode').addEventListener('change',()=>{const d=day();d.mode=$('mode').value;d.done=d.done.filter(id=>{const q=quests.find(x=>x.id===id);return q&&(!q.mode||q.mode===d.mode)});writeDay(d);$('notice').textContent='Day type updated.'});
+$('date').addEventListener('change',renderQuests);
+$('finish').addEventListener('click',()=>{const d=day();d.closed=true;writeDay(d);$('notice').textContent='Day complete. Recovery is part of the game.'});
+$('reopen').addEventListener('click',()=>{const d=day();d.closed=false;writeDay(d);$('notice').textContent='Day reopened.'});
+$('saveCharacter').addEventListener('click',()=>{data.profile={name:$('charName').value.trim()||'Athlete',klass:$('charClass').value,avatar:$('charAvatar').value};save();renderCharacter();$('notice').textContent='Character saved.'});
+$('bossform').addEventListener('submit',e=>{e.preventDefault();data.boss.push({date:$('date').value||today(),test:$('test').value,result:Number($('result').value)});save();$('result').value='';render();$('notice').textContent='Boss battle record saved.'});
+$('backup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitness-quest-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('restore').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!v||!v.days||typeof v.days!=='object'||Array.isArray(v.days)||!Array.isArray(v.boss))throw Error();for(const d of Object.values(v.days)){if(!d||!['workout','rest'].includes(d.mode)||!Array.isArray(d.done)||!d.done.every(id=>quests.some(q=>q.id===id)))throw Error()}if(!v.boss.every(b=>b&&typeof b.date==='string'&&typeof b.test==='string'&&Number.isFinite(b.result)))throw Error();if(confirm('Replace the current save on this device with this backup?')){data={...data,...v,profile:{...data.profile,...(v.profile||{})},owned:Array.isArray(v.owned)?v.owned:[],skills:Array.isArray(v.skills)?v.skills:[],equipped:v.equipped||{},coins:Number(v.coins)||0};save();render();$('notice').textContent='Backup restored.'}}catch(err){$('notice').textContent='That backup file could not be read.'}e.target.value=''});
+render();if(!storageOK)$('notice').textContent='Browser storage may be unavailable. Export a backup to protect progress.';
+</script></body></html>
